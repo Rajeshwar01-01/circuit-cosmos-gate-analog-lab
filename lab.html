@@ -17,6 +17,7 @@
     </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="cosmos-hero.css">
+    <link rel="stylesheet" href="calculator.css">
     <script type="module" src="lab-access.js"></script>
   </head>
   <body>
@@ -34,6 +35,7 @@
       </a>
       <nav class="top-nav" aria-label="Main navigation">
         <a href="#lab">Interactive lab</a>
+        <a href="#calculators">Calculators</a>
         <a href="#practice">Practice</a>
       </nav>
       <label class="theme-control" for="theme-select"><span>Theme</span>
@@ -104,7 +106,7 @@
       <section class="lab-section" id="lab">
         <div class="section-heading" data-motion="reveal">
           <div><p class="eyebrow">THE INTERACTIVE LAB</p><h2>Change the system.<br><span>Read the response.</span></h2></div>
-          <p class="section-note">Move the sliders to change the time constant. Both systems respond at the same normalized rate.</p>
+          <p class="section-note">Move the sliders to change the time constant. Both systems respond at the same normalized rate. <a class="calc-shortcut" href="#calculators">Open calculators ↓</a></p>
         </div>
 
         <div class="lab-grid">
@@ -192,6 +194,48 @@
         <div class="insight-number">τ</div>
         <div><p class="eyebrow">THE GATE TAKEAWAY</p><h2>At one time constant,<br><span>about 63.2% of the change is done.</span></h2></div>
         <p>For a charging capacitor, V<sub>C</sub>(τ) ≈ 0.632V<sub>s</sub>. For the simple warming model, the planet has completed about 63.2% of its total temperature rise. Same exponential shape; different physical story.</p>
+      </section>
+
+      <section class="calculators-section" id="calculators" aria-labelledby="calculators-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">CALCULATION TOOLS</p><h2 id="calculators-title">Scientific and circuit calculators</h2></div>
+          <p class="section-note">Enter a math expression, or choose a circuit formula and solve for a quantity using your own units.</p>
+        </div>
+        <div class="calculator-grid">
+          <form class="panel calculator-panel" id="scientific-calculator" aria-labelledby="scientific-title">
+            <h3 id="scientific-title">Scientific calculator</h3>
+            <p class="calculator-help">Powers, roots, logs, trigonometry, factorials, percentages, and scientific notation.</p>
+            <div class="calculator-controls">
+              <label for="scientific-expression">Expression</label>
+              <label class="calculator-angle" for="scientific-angle">Angle unit
+                <select id="scientific-angle"><option value="deg">Degrees</option><option value="rad">Radians</option></select>
+              </label>
+            </div>
+            <input id="scientific-expression" type="text" maxlength="200" spellcheck="false" autocomplete="off" placeholder="sin(30) + sqrt(16)">
+            <output class="calculator-result" id="scientific-result" aria-live="polite">Enter an expression or use the keypad.</output>
+            <div id="scientific-keys" class="calculator-keypad" aria-label="Scientific keypad"></div>
+            <button class="calculator-calculate" type="submit">= Calculate</button>
+            <p class="calculator-help calculator-note">Try <code>sin(30) + sqrt(16)</code> in Degrees. <strong>Ans</strong> uses your last result.</p>
+          </form>
+          <form class="panel calculator-panel" id="circuit-calculator" aria-labelledby="circuit-calculator-title">
+            <h3 id="circuit-calculator-title">Circuit calculator</h3>
+            <p class="calculator-help">Calculate voltage, current, resistance, DC power, equivalent resistance, RC timing, cutoff frequency, and AC reactance.</p>
+            <div class="calculator-picker">
+              <label for="circuit-calculator-topic">What do you want to calculate?</label>
+              <select id="circuit-calculator-topic"></select>
+            </div>
+            <div class="calculator-picker">
+              <label for="circuit-calculator-operation">Solve for</label>
+              <select id="circuit-calculator-operation"></select>
+            </div>
+            <p class="calculator-formula" id="circuit-calculator-formula"></p>
+            <div class="calculator-inputs" id="circuit-calculator-inputs"></div>
+            <button class="calculator-copy" id="circuit-use-lab-values" type="button" hidden>Use values from the lab</button>
+            <button class="calculator-calculate" type="submit">Calculate</button>
+            <output class="calculator-result" id="circuit-calculator-result" aria-live="polite">Enter your circuit values to calculate a result.</output>
+            <p class="calculator-help calculator-note">Choose a unit for each input. The result is shown in a suitable unit automatically.</p>
+          </form>
+        </div>
       </section>
 
       <section class="practice-section" id="practice">

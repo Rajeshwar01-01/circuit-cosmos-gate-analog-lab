@@ -6,6 +6,7 @@ Circuit Cosmos teaches the RC charging response by comparing its exponential cur
 
 - Interactive resistance, capacitance, supply-voltage, and time controls with matching circuit and planet graphs.
 - A numeric prediction check and three short GATE-style practice questions.
+- A scientific calculator for expressions and guided circuit calculators for Ohm’s law, DC power, resistor networks, RC timing, and AC reactance.
 - Three saved color themes: Phosphor Scope, Orbital Blueprint, and Benchtop Paper.
 - An animated Sun and Earth hero based on the lab’s planet illustration. Each chapter changes the lighting, orbit, and curve emphasis to match the lesson. The scene has a pause control and honors reduced motion preferences.
 - Email verification as the first page, with access to the lab after verified sign-in and an admin dashboard for the unique verified-account metric.

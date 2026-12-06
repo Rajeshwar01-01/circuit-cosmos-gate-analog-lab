@@ -18,7 +18,7 @@ let mode = "signUp";
 
 const next = new URLSearchParams(location.search);
 const section = next.get("section") || "";
-const labSections = new Set(["#top", "#idea", "#lab", "#practice"]);
+const labSections = new Set(["#top", "#idea", "#lab", "#calculators", "#practice"]);
 
 function setStatus(message, state = "") {
   status.textContent = message;

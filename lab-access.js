@@ -36,7 +36,7 @@ async function openLab() {
     void requestVisitApi("/track", account.token, { method: "POST", keepalive: true }).catch(() => {});
   }
   try {
-    await Promise.all([import("./app.js"), import("./hero.js")]);
+    await Promise.all([import("./app.js"), import("./hero.js"), import("./calculator.js")]);
     void import("./motion.js").catch(() => {});
   } catch {
     lab.hidden = true;
