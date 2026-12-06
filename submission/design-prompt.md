@@ -16,7 +16,7 @@ The app applies short hero and section entrances, a subtle graph marker pulse as
 
 ## Cinematic visual reference integrated
 
-The supplied Stratum hero-page prompt is used as a visual reference for Circuit Cosmos's opening screen: a full-bleed local still with six lazy-loaded chapter videos, a fine inset frame, a compact chapter rail, quiet glass controls, self-hosted Inter and Chakra Petch subsets, and short transitions. The copy and rail topics were rewritten for the RC/planet lesson; the simulator, GATE questions, and three developer themes remain Circuit Cosmos content. The supplied prompt's original real-estate copy and identity were not carried into the learning app.
+The opening screen uses the reference's inset frame, compact chapter rail, glass controls, and self-hosted typography. Its illustration expands the Sun and planet scene from the lab into an animated Earth with moving clouds, a solar halo, and an orbit. The chapter buttons change which part of the analogy the illustration emphasizes. Visitors can pause the motion, and the site honors reduced motion preferences.
 
 ## Reusable implementation brief
 

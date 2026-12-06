@@ -23,7 +23,8 @@ export default defineConfig({
       for (const file of ["index.html", "app.js", "hero.js", "styles.css", "cosmos-hero.css", "motion.js"]) {
         copyFileSync(resolve(root, file), resolve(dist, file));
       }
-      cpSync(resolve(root, "assets"), resolve(dist, "assets"), { recursive: true });
+      mkdirSync(resolve(dist, "assets"), { recursive: true });
+      cpSync(resolve(root, "assets/fonts"), resolve(dist, "assets/fonts"), { recursive: true });
     },
   }],
 });

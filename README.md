@@ -7,12 +7,12 @@ Circuit Cosmos teaches the RC charging response by comparing its exponential cur
 - Interactive resistance, capacitance, supply-voltage, and time controls with matching circuit and planet graphs.
 - A numeric prediction check and three short GATE-style practice questions.
 - Three saved color themes: Phosphor Scope, Orbital Blueprint, and Benchtop Paper.
-- A cinematic opening screen adapted from the supplied Stratum page prompt. The six local motion clips and background still are used with Circuit Cosmos copy and the existing circuit/planet illustration.
+- An animated Sun and Earth hero based on the lab’s planet illustration. Each chapter changes the lighting, orbit, and curve emphasis to match the lesson. The scene has a pause control and honors reduced motion preferences.
 - Email verification pages and a protected admin dashboard for the unique verified-account metric.
 
 ## Open the learning site
 
-Open [`index.html`](index.html) to view the page and use the core lab. The image, videos, and supplied fonts are in `assets/`. The Motion.dev effects on the lower lab sections load from jsDelivr; the hero clips themselves are local.
+Open [`index.html`](index.html) to view the page and use the core lab. The Earth illustration is drawn in HTML and CSS. The bundled fonts are in `assets/fonts/`. The Motion.dev effects on the lower lab sections load from jsDelivr.
 
 ## Enable sign-in and the admin dashboard
 

@@ -44,25 +44,16 @@
     </header>
 
     <main id="main">
-      <section class="cosmos-hero" id="top" aria-labelledby="cosmos-headline">
-        <div class="cosmos-media" aria-hidden="true">
-          <div class="cosmos-still"></div>
-          <video class="cosmos-scene" data-scene="vision" data-src="assets/video/background.mp4" poster="assets/img/background.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <video class="cosmos-scene" data-scene="expression" data-src="assets/video/expression.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <video class="cosmos-scene" data-scene="craftsmanship" data-src="assets/video/craftsmanship.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <video class="cosmos-scene" data-scene="refinement" data-src="assets/video/refinement.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <video class="cosmos-scene" data-scene="balance" data-src="assets/video/balance.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <video class="cosmos-scene" data-scene="origin" data-src="assets/video/origin.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <div class="cosmos-wash"></div>
-        </div>
+      <section class="cosmos-hero" id="top" data-chapter="overview" aria-labelledby="cosmos-headline">
+        <div class="cosmos-media" aria-hidden="true"></div>
         <div class="cosmos-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <nav class="cosmos-index" aria-label="Explore the learning story">
-          <button class="is-active" type="button" data-hero-chapter="vision" aria-pressed="true"><span>01</span> OVERVIEW</button>
-          <button type="button" data-hero-chapter="expression" aria-pressed="false"><span>02</span> CIRCUIT</button>
-          <button type="button" data-hero-chapter="craftsmanship" aria-pressed="false"><span>03</span> PLANET MODEL</button>
-          <button type="button" data-hero-chapter="refinement" aria-pressed="false"><span>04</span> TIME CONSTANT</button>
-          <button type="button" data-hero-chapter="balance" aria-pressed="false"><span>05</span> PREDICTION</button>
-          <button type="button" data-hero-chapter="origin" aria-pressed="false"><span>06</span> PRACTICE</button>
+          <button class="is-active" type="button" data-hero-chapter="overview" aria-pressed="true"><span>01</span> OVERVIEW</button>
+          <button type="button" data-hero-chapter="circuit" aria-pressed="false"><span>02</span> CIRCUIT</button>
+          <button type="button" data-hero-chapter="planet" aria-pressed="false"><span>03</span> PLANET MODEL</button>
+          <button type="button" data-hero-chapter="time" aria-pressed="false"><span>04</span> TIME CONSTANT</button>
+          <button type="button" data-hero-chapter="prediction" aria-pressed="false"><span>05</span> PREDICTION</button>
+          <button type="button" data-hero-chapter="practice" aria-pressed="false"><span>06</span> PRACTICE</button>
         </nav>
         <div class="cosmos-content">
           <div class="cosmos-copy" data-motion="hero-copy">
@@ -75,21 +66,28 @@
             </div>
             <div class="hero-meta"><span id="hero-meta-label">01 / RC transients</span><span class="meta-line"></span><span>Built for curious learners</span></div>
           </div>
-          <div class="hero-art cosmos-orbit-art" data-motion="hero-art" aria-label="A capacitor charge curve crossing an illustrated planet" role="img">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-planet"><span class="planet-glow"></span><span class="planet-continent continent-one"></span><span class="planet-continent continent-two"></span><span class="planet-crater crater-one"></span><span class="planet-crater crater-two"></span></div>
-          <div class="art-star star-one">✦</div><div class="art-star star-two">·</div><div class="art-star star-three">✧</div>
-          <svg class="art-curve" viewBox="0 0 440 190" aria-hidden="true">
-            <path class="curve-grid" d="M15 20H425M15 65H425M15 110H425M15 155H425" />
-            <path class="curve-line" d="M18 154 C60 151 76 110 112 82 S178 42 224 31 S318 23 422 21" />
-            <circle class="curve-end" cx="422" cy="21" r="5" />
-          </svg>
-          <div class="art-caption"><span class="caption-dot"></span> same response shape</div>
-          <div class="art-coordinate">τ = R × C</div>
-          </div>
+          <figure class="cosmos-orbit-art" data-motion="hero-art">
+            <div class="earth-view" role="img" aria-label="The Sun warms Earth beside an exponential response curve">
+              <div class="earth-orbit earth-orbit-near" aria-hidden="true"></div>
+              <div class="earth-orbit earth-orbit-far" aria-hidden="true"></div>
+              <span class="star-rays earth-sun-rays" aria-hidden="true"></span>
+              <span class="star-core earth-sun" aria-hidden="true"></span>
+              <div class="earth-globe" aria-hidden="true">
+                <div class="planet-body earth-world">
+                  <i class="land land-a"></i><i class="land land-b"></i>
+                  <span class="earth-clouds"></span><span class="earth-shade"></span>
+                </div>
+              </div>
+              <svg class="art-curve earth-response" viewBox="0 0 440 190" aria-hidden="true">
+                <path class="curve-grid" d="M15 20H425M15 65H425M15 110H425M15 155H425" />
+                <path class="curve-line" d="M18 154 C60 151 76 110 112 82 S178 42 224 31 S318 23 422 21" />
+                <circle class="curve-end" cx="422" cy="21" r="5" />
+              </svg>
+            </div>
+            <figcaption id="earth-caption">Capacitor voltage and planetary temperature share a response shape.</figcaption>
+          </figure>
         </div>
-        <div class="cosmos-dock"><span class="cosmos-equation">τ = R × C <i></i> RC RESPONSE / GATE ANALOG</span><a href="#idea">SCROLL TO UNCOVER <span aria-hidden="true">⌄</span></a><a href="admin.html">ADMIN DASHBOARD <span aria-hidden="true">↗</span></a></div>
+        <div class="cosmos-dock"><button type="button" id="earth-motion-toggle" class="cosmos-motion-toggle" hidden>Pause motion</button><a href="#idea">SCROLL TO UNCOVER <span aria-hidden="true">⌄</span></a><a href="admin.html">ADMIN DASHBOARD <span aria-hidden="true">↗</span></a></div>
       </section>
 
       <section class="intro-strip" id="idea">
@@ -165,7 +163,7 @@
           <section class="system-panel panel planet-panel" data-motion="reveal" aria-labelledby="planet-title">
             <div class="system-top"><span class="system-kicker"><i class="legend-dot planet-dot"></i> SYSTEM B</span><span class="system-tag">PLANETARY SCIENCE</span></div>
             <h3 id="planet-title">Planet warming toward equilibrium</h3>
-            <div class="planet-scene" aria-hidden="true"><span class="star-core"></span><span class="star-rays"></span><span class="planet-body"><i class="land land-a"></i><i class="land land-b"></i></span><span class="scene-orbit"></span><span class="scene-label label-star">steady stellar input</span><span class="scene-label label-planet">thermal inertia</span></div>
+            <div class="planet-scene" aria-hidden="true"><span class="star-core"></span><span class="star-rays"></span><span class="planet-body earth-world"><i class="land land-a"></i><i class="land land-b"></i></span><span class="scene-orbit"></span><span class="scene-label label-star">steady stellar input</span><span class="scene-label label-planet">thermal inertia</span></div>
             <div class="graph-wrap">
               <div class="graph-title"><span>Planet temperature</span><span id="temperature-reading">263 K <small>at 1.0τ</small></span></div>
               <svg class="response-graph" viewBox="0 0 400 200" role="img" aria-labelledby="planet-graph-title planet-graph-desc">
