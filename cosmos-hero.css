@@ -51,6 +51,11 @@
   --orbit-angle: -18deg;
   --curve-opacity: .8;
   --earth-motion-state: running;
+  --camera-x: 3px;
+  --camera-y: -3px;
+  --camera-turn: 1deg;
+  --camera-scale: 1.015;
+  --camera-duration: 12s;
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -63,6 +68,11 @@
   --sun-intensity: .66;
   --orbit-angle: -11deg;
   --curve-opacity: 1;
+  --camera-x: 13px;
+  --camera-y: -5px;
+  --camera-turn: 5deg;
+  --camera-scale: 1.025;
+  --camera-duration: 11s;
 }
 .cosmos-hero[data-chapter="planet"] .cosmos-orbit-art {
   --scene-accent: #fabb83;
@@ -70,28 +80,50 @@
   --sun-intensity: 1;
   --orbit-angle: -19deg;
   --curve-opacity: .45;
+  --camera-x: 13px;
+  --camera-y: -14px;
+  --camera-turn: -4deg;
+  --camera-scale: 1.06;
+  --camera-duration: 15s;
 }
 .cosmos-hero[data-chapter="time"] .cosmos-orbit-art {
   --scene-accent: #b2baff;
   --orbit-angle: -26deg;
   --curve-opacity: 1;
+  --camera-x: 5px;
+  --camera-y: 13px;
+  --camera-turn: 2deg;
+  --camera-scale: 1.045;
+  --camera-duration: 13s;
 }
 .cosmos-hero[data-chapter="prediction"] .cosmos-orbit-art {
   --scene-accent: #f7ce82;
   --globe-scale: .96;
   --orbit-angle: -9deg;
   --curve-opacity: 1;
+  --camera-x: 1px;
+  --camera-y: -1px;
+  --camera-turn: .5deg;
+  --camera-scale: 1.006;
+  --camera-duration: 16s;
 }
 .cosmos-hero[data-chapter="practice"] .cosmos-orbit-art {
   --scene-accent: #a9f5be;
   --sun-intensity: .72;
   --orbit-angle: -23deg;
+  --camera-x: -15px;
+  --camera-y: -11px;
+  --camera-turn: -4deg;
+  --camera-scale: .96;
+  --camera-duration: 16s;
 }
 .earth-view {
   position: absolute;
   inset: 7% 4% 13% 43%;
   isolation: isolate;
   background: radial-gradient(ellipse at 56% 48%, #7ed8ed22, #274c7025 35%, transparent 65%);
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+  transition: translate .65s cubic-bezier(.22, .61, .36, 1);
 }
 .earth-orbit {
   position: absolute;
@@ -201,6 +233,14 @@
   animation: earth-orbit-shimmer 8s ease-in-out infinite alternate;
   animation-play-state: var(--earth-motion-state);
 }
+.cosmos-hero[data-earth-motion] .earth-globe .earth-world {
+  animation: earth-camera-pass var(--camera-duration) ease-in-out infinite;
+  animation-play-state: var(--earth-motion-state);
+}
+.cosmos-hero[data-earth-motion] .earth-sun {
+  animation: earth-solar-breath 7s ease-in-out infinite;
+  animation-play-state: var(--earth-motion-state);
+}
 .cosmos-hero[data-earth-motion="paused"] .cosmos-orbit-art {
   --earth-motion-state: paused;
 }
@@ -216,6 +256,25 @@
 @keyframes earth-orbit-shimmer {
   from { opacity: .27; }
   to { opacity: .65; }
+}
+@keyframes earth-camera-pass {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  37% {
+    transform:
+      translate(calc(var(--camera-x) * .45), var(--camera-y))
+      rotate(calc(var(--camera-turn) * .5))
+      scale(var(--camera-scale));
+  }
+  66% {
+    transform:
+      translate(var(--camera-x), calc(var(--camera-y) * .22))
+      rotate(var(--camera-turn))
+      scale(var(--camera-scale));
+  }
+}
+@keyframes earth-solar-breath {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
 }
 .earth-view .earth-response {
   z-index: 2;
