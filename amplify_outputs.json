@@ -1,0 +1,17 @@
+{
+  "version": "1.4",
+  "auth": {
+    "user_pool_id": "",
+    "user_pool_client_id": "",
+    "aws_region": ""
+  },
+  "custom": {
+    "API": {
+      "visitorAnalytics": {
+        "endpoint": "",
+        "region": "",
+        "apiName": "visitorAnalytics"
+      }
+    }
+  }
+}

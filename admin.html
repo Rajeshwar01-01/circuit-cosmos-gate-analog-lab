@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private Circuit Cosmos visitor metrics dashboard.">
+  <title>Admin dashboard — Circuit Cosmos</title>
+  <link rel="stylesheet" href="auth.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="auth-brand" href="index.html">CIRCUIT COSMOS</a>
+      <div class="admin-actions"><span class="admin-badge">ADMIN</span><button id="sign-out" class="quiet-button" type="button">Sign out</button></div>
+    </header>
+    <section class="admin-intro">
+      <p class="auth-kicker">PRIVATE OVERVIEW</p>
+      <h1>Visitor activity.</h1>
+      <p>Counts are recorded after an email-verified Circuit Cosmos account signs in and visits the site.</p>
+    </section>
+    <section class="metrics-grid" aria-label="Visitor metrics">
+      <article class="metric-card">
+        <p class="metric-label">UNIQUE VERIFIED USERS</p>
+        <strong id="unique-users" class="metric-value" aria-live="polite">—</strong>
+        <p class="metric-caption">Distinct verified accounts seen by the site at least once.</p>
+      </article>
+      <article class="metric-card metric-note-card">
+        <p class="metric-label">LAST UPDATE</p>
+        <strong id="updated-at" class="updated-value">Waiting for AWS…</strong>
+        <p id="admin-status" class="metric-caption" role="status" aria-live="polite">Visitor metrics require the hosted Circuit Cosmos app with AWS setup.</p>
+      </article>
+    </section>
+    <p class="scope-note">This total excludes anonymous visitors who do not sign in. The site stores a one-way hash of each verified account ID for deduplication; it does not store visitor email addresses in the metrics table.</p>
+    <a class="back-link" href="index.html">← Return to the site</a>
+  </main>
+</body>
+</html>

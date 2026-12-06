@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to Circuit Cosmos with an email-verified account.">
+  <title>Sign in — Circuit Cosmos</title>
+  <link rel="stylesheet" href="auth.css">
+  <script type="module" src="login.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="auth-brand" href="index.html" aria-label="Circuit Cosmos home">CIRCUIT COSMOS</a>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <p class="auth-kicker">Verified study access</p>
+      <h1 id="auth-title">Welcome to Circuit Cosmos.</h1>
+      <p class="auth-intro">Sign in or create an account. We’ll email a one-time code to confirm you can access that inbox.</p>
+
+      <form id="auth-form" method="post" novalidate>
+        <fieldset id="auth-fields" class="auth-fields" disabled>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <div id="password-wrap">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="12" required>
+          <p class="field-note">Use at least 12 characters.</p>
+        </div>
+
+        <div id="code-wrap" hidden>
+          <label for="code">Email verification code</label>
+          <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12">
+          <button id="resend-code" class="link-button" type="button">Resend code</button>
+        </div>
+
+        <button id="submit-auth" class="primary-button" type="submit">Sign in</button>
+        </fieldset>
+      </form>
+      <button id="mode-toggle" class="mode-toggle" type="button" disabled>Create an account</button>
+      <p id="auth-status" class="auth-status" role="status" aria-live="polite">Sign-in requires the hosted Circuit Cosmos app with AWS setup.</p>
+      <p class="privacy-note">Email verification confirms access to an inbox, not real-world identity. After sign-in, Circuit Cosmos adds that verified account once to the private unique-user total.</p>
+      <a class="back-link" href="index.html">← Return to the site</a>
+    </section>
+    <p class="auth-foot">CIRCUIT COSMOS · PRIVATE ACCOUNT ACCESS</p>
+  </main>
+</body>
+</html>
