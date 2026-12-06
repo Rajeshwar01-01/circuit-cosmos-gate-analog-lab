@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071321">
+    <meta name="description" content="Explore GATE analog circuits through interactive astronomy analogies.">
+    <title>Circuit Cosmos — GATE Analog Lab</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("circuit-cosmos-theme");
+        document.documentElement.dataset.theme = ["scope", "blueprint", "paper"].includes(savedTheme) ? savedTheme : "blueprint";
+        document.querySelector('meta[name="theme-color"]').content = { scope: "#0b0e11", blueprint: "#071321", paper: "#f8fafc" }[document.documentElement.dataset.theme];
+      } catch {
+        document.documentElement.dataset.theme = "blueprint";
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cosmos-hero.css">
+    <script type="module" src="lab-access.js"></script>
+  </head>
+  <body>
+    <main id="lab-access-check" class="lab-access-check">
+      <h1>Opening Circuit Cosmos</h1>
+      <p id="lab-access-status" role="status">The lab opens after you sign in with a verified email.</p>
+      <a href="index.html">Go to verification</a>
+    </main>
+    <div id="verified-lab" hidden>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Circuit Cosmos home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Circuit <strong>Cosmos</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#lab">Interactive lab</a>
+        <a href="#practice">Practice</a>
+      </nav>
+      <label class="theme-control" for="theme-select"><span>Theme</span>
+        <select id="theme-select" aria-label="Choose color theme">
+          <option value="scope">Phosphor Scope</option>
+          <option value="blueprint">Orbital Blueprint</option>
+          <option value="paper">Benchtop Paper</option>
+        </select>
+      </label>
+      <button class="top-action account-action" id="lab-sign-out" type="button">Sign out</button>
+      <a class="top-action lab-action" href="#lab">Open the lab <span aria-hidden="true">↘</span></a>
+      <p class="lab-sign-out-status" id="lab-sign-out-status" role="status" hidden></p>
+    </header>
+
+    <main id="main">
+      <section class="cosmos-hero" id="top" data-chapter="overview" aria-labelledby="cosmos-headline">
+        <div class="cosmos-media" aria-hidden="true"></div>
+        <figure class="cosmos-orbit-art" data-motion="hero-art">
+          <div class="earth-view" role="img" aria-label="The Sun warms Earth beside an exponential response curve">
+            <div class="earth-orbit earth-orbit-near" aria-hidden="true"></div>
+            <div class="earth-orbit earth-orbit-far" aria-hidden="true"></div>
+            <span class="star-rays earth-sun-rays" aria-hidden="true"></span>
+            <span class="star-core earth-sun" aria-hidden="true"></span>
+            <div class="earth-globe" aria-hidden="true">
+              <div class="planet-body earth-world">
+                <i class="land land-a"></i><i class="land land-b"></i>
+                <span class="earth-clouds"></span><span class="earth-shade"></span>
+              </div>
+            </div>
+            <svg class="art-curve earth-response" viewBox="0 0 440 190" aria-hidden="true">
+              <path class="curve-grid" d="M15 20H425M15 65H425M15 110H425M15 155H425" />
+              <path class="curve-line" d="M18 154 C60 151 76 110 112 82 S178 42 224 31 S318 23 422 21" />
+              <circle class="curve-end" cx="422" cy="21" r="5" />
+            </svg>
+          </div>
+          <figcaption id="earth-caption">Capacitor voltage and planetary temperature share a response shape.</figcaption>
+        </figure>
+        <div class="cosmos-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <nav class="cosmos-index" aria-label="Explore the learning story">
+          <button class="is-active" type="button" data-hero-chapter="overview" aria-pressed="true"><span>01</span> OVERVIEW</button>
+          <button type="button" data-hero-chapter="circuit" aria-pressed="false"><span>02</span> CIRCUIT</button>
+          <button type="button" data-hero-chapter="planet" aria-pressed="false"><span>03</span> PLANET MODEL</button>
+          <button type="button" data-hero-chapter="time" aria-pressed="false"><span>04</span> TIME CONSTANT</button>
+          <button type="button" data-hero-chapter="prediction" aria-pressed="false"><span>05</span> PREDICTION</button>
+          <button type="button" data-hero-chapter="practice" aria-pressed="false"><span>06</span> PRACTICE</button>
+        </nav>
+        <div class="cosmos-content">
+          <div class="cosmos-copy" data-motion="hero-copy">
+            <p class="cosmos-kicker"><span class="pulse-dot"></span> A free, hands-on GATE analog lab</p>
+            <h1 class="cosmos-title" id="cosmos-headline"><span id="hero-headline-a">One equation.</span><span id="hero-headline-b">Two worlds.</span></h1>
+            <p class="cosmos-lede" id="hero-description">See an RC circuit charge like a planet warming toward equilibrium. Change the components, predict the curve, then check your intuition.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#lab">Start exploring <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="#idea">How the analogy works <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-meta"><span id="hero-meta-label">01 / RC transients</span><span class="meta-line"></span><span>Built for curious learners</span></div>
+          </div>
+        </div>
+        <div class="cosmos-dock"><button type="button" id="earth-motion-toggle" class="cosmos-motion-toggle" hidden>Pause motion</button><a href="#idea">SCROLL TO UNCOVER <span aria-hidden="true">⌄</span></a><a id="lab-admin-link" href="admin.html" hidden>ADMIN DASHBOARD <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="intro-strip" id="idea">
+        <div class="section-index">01 <span>THE CONNECTION</span></div>
+        <p>A capacitor’s voltage and a planet’s temperature can both approach a steady state with an <em>exponential response</em>. The physics differs; the math gives us a useful way to compare them.</p>
+        <a href="#lab" aria-label="Explore the interactive lab">Explore <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="lab-section" id="lab">
+        <div class="section-heading" data-motion="reveal">
+          <div><p class="eyebrow">THE INTERACTIVE LAB</p><h2>Change the system.<br><span>Read the response.</span></h2></div>
+          <p class="section-note">Move the sliders to change the time constant. Both systems respond at the same normalized rate.</p>
+        </div>
+
+        <div class="lab-grid">
+          <section class="control-panel panel" aria-labelledby="controls-title">
+            <div class="panel-heading"><div><p class="mini-label">YOUR CONTROLS</p><h3 id="controls-title">Set the circuit</h3></div><span class="panel-step">01</span></div>
+            <label class="slider-label" for="resistance"><span>Resistance <small>R</small></span><output id="resistance-value" for="resistance">10 kΩ</output></label>
+            <input id="resistance" type="range" min="1" max="50" value="10" step="1">
+            <div class="range-ends"><span>1 kΩ</span><span>50 kΩ</span></div>
+            <label class="slider-label" for="capacitance"><span>Capacitance <small>C</small></span><output id="capacitance-value" for="capacitance">100 μF</output></label>
+            <input id="capacitance" type="range" min="10" max="500" value="100" step="10">
+            <div class="range-ends"><span>10 μF</span><span>500 μF</span></div>
+            <label class="slider-label" for="supply"><span>Supply voltage <small>V<sub>s</sub></small></span><output id="supply-value" for="supply">5.0 V</output></label>
+            <input id="supply" type="range" min="1" max="12" value="5" step="0.5">
+            <div class="range-ends"><span>1 V</span><span>12 V</span></div>
+            <div class="tau-readout"><span>TIME CONSTANT <b>τ = R × C</b></span><strong id="tau-value">1.00 s</strong></div>
+            <label class="time-control" for="time"><span>Time since switch-on</span><output id="time-value" for="time">1.0τ</output></label>
+            <input id="time" type="range" min="0" max="5" value="1" step="0.1">
+            <div class="range-ends"><span>0</span><span>5τ</span></div>
+            <div class="prediction-check" data-motion="reveal">
+              <p class="mini-label">CHECK YOUR MATH</p>
+              <label for="prediction-input">Predict V<sub>C</sub> at <strong id="prediction-time">1.0τ</strong></label>
+              <p class="prediction-hint">Use the current supply and time settings.</p>
+              <div class="prediction-entry">
+                <input id="prediction-input" type="number" inputmode="decimal" min="0" max="12" step="0.01" placeholder="Voltage" aria-describedby="prediction-feedback">
+                <span aria-hidden="true">V</span>
+                <button id="verify-prediction" type="button">Verify</button>
+              </div>
+              <p id="prediction-feedback" class="prediction-feedback" role="status" aria-live="polite">Enter your estimate to check it.</p>
+            </div>
+          </section>
+
+          <section class="system-panel panel circuit-panel" data-motion="reveal" aria-labelledby="circuit-title">
+            <div class="system-top"><span class="system-kicker"><i class="legend-dot circuit-dot"></i> SYSTEM A</span><span class="system-tag">ELECTRONICS</span></div>
+            <h3 id="circuit-title">RC charging circuit</h3>
+            <svg class="circuit-drawing" viewBox="0 0 500 120" role="img" aria-labelledby="circuit-svg-title circuit-svg-desc">
+              <title id="circuit-svg-title">Series RC charging circuit</title>
+              <desc id="circuit-svg-desc">A voltage source connected through a resistor to a capacitor.</desc>
+              <path class="wire" d="M72 28H162M238 28H405V92H72V75M72 47V28" />
+              <path class="resistor" d="M162 28l9-11 13 22 13-22 13 22 13-22 15 11" />
+              <path class="capacitor" d="M405 38V57M389 57H421M389 69H421M405 69V92" />
+              <path class="battery" d="M72 47V57M62 57H82M66 66H78M72 66V75" />
+              <text x="195" y="12" class="svg-label">R</text><text x="429" y="66" class="svg-label">C</text><text x="35" y="64" class="svg-label">Vₛ</text>
+              <circle class="node" cx="162" cy="28" r="4"/><circle class="node" cx="405" cy="28" r="4"/>
+            </svg>
+            <div class="graph-wrap">
+              <div class="graph-title"><span>Capacitor voltage</span><span id="voltage-reading">3.16 V <small>at 1.0τ</small></span></div>
+              <svg class="response-graph" viewBox="0 0 400 200" role="img" aria-labelledby="circuit-graph-title circuit-graph-desc">
+                <title id="circuit-graph-title">Capacitor voltage over time</title><desc id="circuit-graph-desc">An exponential rise toward the supply voltage.</desc>
+                <path class="graph-grid" d="M42 30H378M42 70H378M42 110H378M42 150H378M42 30V150M109 30V150M176 30V150M243 30V150M310 30V150M378 30V150" />
+                <path class="graph-axis" d="M42 30V150H378" />
+                <path id="circuit-curve" class="graph-curve circuit-curve" d="" />
+                <line id="circuit-marker-line" class="marker-line" x1="109" y1="30" x2="109" y2="150" />
+                <circle id="circuit-marker" class="graph-marker circuit-marker" cx="109" cy="86" r="6" />
+                <text x="14" y="36" class="axis-label">Vs</text><text x="18" y="153" class="axis-label">0</text><text x="40" y="174" class="axis-label">0</text><text x="358" y="174" class="axis-label">5τ</text><text x="354" y="193" class="axis-label">time</text>
+              </svg>
+            </div>
+            <div class="reading-row"><span>At this moment</span><strong id="voltage-big">3.16 V</strong></div>
+            <p class="formula">V<sub>C</sub>(t) = V<sub>s</sub>(1 − e<sup>−t/RC</sup>)</p>
+          </section>
+
+          <section class="system-panel panel planet-panel" data-motion="reveal" aria-labelledby="planet-title">
+            <div class="system-top"><span class="system-kicker"><i class="legend-dot planet-dot"></i> SYSTEM B</span><span class="system-tag">PLANETARY SCIENCE</span></div>
+            <h3 id="planet-title">Planet warming toward equilibrium</h3>
+            <div class="planet-scene" aria-hidden="true"><span class="star-core"></span><span class="star-rays"></span><span class="planet-body earth-world"><i class="land land-a"></i><i class="land land-b"></i></span><span class="scene-orbit"></span><span class="scene-label label-star">steady stellar input</span><span class="scene-label label-planet">thermal inertia</span></div>
+            <div class="graph-wrap">
+              <div class="graph-title"><span>Planet temperature</span><span id="temperature-reading">263 K <small>at 1.0τ</small></span></div>
+              <svg class="response-graph" viewBox="0 0 400 200" role="img" aria-labelledby="planet-graph-title planet-graph-desc">
+                <title id="planet-graph-title">Planet temperature over time</title><desc id="planet-graph-desc">A temperature that rises exponentially toward equilibrium under steady heating.</desc>
+                <path class="graph-grid" d="M42 30H378M42 70H378M42 110H378M42 150H378M42 30V150M109 30V150M176 30V150M243 30V150M310 30V150M378 30V150" />
+                <path class="graph-axis" d="M42 30V150H378" />
+                <path id="planet-curve" class="graph-curve planet-curve" d="" />
+                <line id="planet-marker-line" class="marker-line" x1="109" y1="30" x2="109" y2="150" />
+                <circle id="planet-marker" class="graph-marker planet-marker" cx="109" cy="86" r="6" />
+                <text x="13" y="36" class="axis-label">Tₑq</text><text x="18" y="153" class="axis-label">T₀</text><text x="40" y="174" class="axis-label">0</text><text x="358" y="174" class="axis-label">5τ</text><text x="354" y="193" class="axis-label">time</text>
+              </svg>
+            </div>
+            <div class="reading-row"><span>At this moment</span><strong id="temperature-big">263 K</strong></div>
+            <p class="formula">T(t) = T₀ + (Tₑq − T₀)(1 − e<sup>−t/τ</sup>)</p>
+          </section>
+        </div>
+        <p class="model-note"><span aria-hidden="true">ⓘ</span> This is a mathematical analogy, not a claim that a planet is an RC circuit. The planet uses a simplified one-box thermal response model.</p>
+      </section>
+
+      <section class="insight-section" data-motion="reveal">
+        <div class="insight-number">τ</div>
+        <div><p class="eyebrow">THE GATE TAKEAWAY</p><h2>At one time constant,<br><span>about 63.2% of the change is done.</span></h2></div>
+        <p>For a charging capacitor, V<sub>C</sub>(τ) ≈ 0.632V<sub>s</sub>. For the simple warming model, the planet has completed about 63.2% of its total temperature rise. Same exponential shape; different physical story.</p>
+      </section>
+
+      <section class="practice-section" id="practice">
+        <div class="practice-heading" data-motion="reveal"><div><p class="eyebrow">CHECK YOUR INTUITION</p><h2>Make a prediction.</h2></div><p>Three quick questions. No score pressure, just practice.</p></div>
+        <div class="quiz-grid" data-motion="quiz-grid">
+          <article class="quiz-card" data-question="0"><span class="quiz-num">01</span><h3>At t = τ, what fraction of the final capacitor voltage has been reached?</h3><div class="answer-list"><button data-answer="wrong">36.8%</button><button data-answer="correct">63.2%</button><button data-answer="wrong">95.0%</button></div><p class="quiz-feedback" aria-live="polite"></p></article>
+          <article class="quiz-card" data-question="1"><span class="quiz-num">02</span><h3>If capacitance doubles while resistance stays the same, what happens to τ?</h3><div class="answer-list"><button data-answer="correct">It doubles</button><button data-answer="wrong">It halves</button><button data-answer="wrong">It stays the same</button></div><p class="quiz-feedback" aria-live="polite"></p></article>
+          <article class="quiz-card" data-question="2"><span class="quiz-num">03</span><h3>By t = 5τ, approximately how close is the system to its final value?</h3><div class="answer-list"><button data-answer="wrong">63.2%</button><button data-answer="wrong">86.5%</button><button data-answer="correct">99.3%</button></div><p class="quiz-feedback" aria-live="polite"></p></article>
+        </div>
+        <p class="quiz-score" id="quiz-score" aria-live="polite">0 of 3 answered</p>
+      </section>
+
+      <section class="next-section">
+        <div><p class="eyebrow">BUILT FOR THE NEXT QUESTION</p><h2>Start with one curve.<br><span>Keep exploring.</span></h2></div>
+        <p>Circuit Cosmos is a small learning experiment: open, accessible, and designed for students who want to understand the shape behind the equation.</p>
+        <a class="button button-light" href="#lab">Back to the lab <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Circuit <strong>Cosmos</strong></span></a><span>Learn by connecting ideas.</span><span>GATE Analog Lab · RC response</span></footer>
+    </div>
+  </body>
+</html>

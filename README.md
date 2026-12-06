@@ -8,11 +8,11 @@ Circuit Cosmos teaches the RC charging response by comparing its exponential cur
 - A numeric prediction check and three short GATE-style practice questions.
 - Three saved color themes: Phosphor Scope, Orbital Blueprint, and Benchtop Paper.
 - An animated Sun and Earth hero based on the lab’s planet illustration. Each chapter changes the lighting, orbit, and curve emphasis to match the lesson. The scene has a pause control and honors reduced motion preferences.
-- Email verification pages and a protected admin dashboard for the unique verified-account metric.
+- Email verification as the first page, with access to the lab after verified sign-in and an admin dashboard for the unique verified-account metric.
 
 ## Open the learning site
 
-Open [`index.html`](index.html) to view the page and use the core lab. The Earth illustration is drawn in HTML and CSS. The bundled fonts are in `assets/fonts/`. The Motion.dev effects on the lower lab sections load from jsDelivr.
+The [public GitHub Pages preview](https://rajeshwar01-01.github.io/circuit-cosmos-gate-analog-lab/) is a separate static preview of the lab. On the AWS deployment, the home page is the verification screen and `lab.html` opens with a verified session. The Earth illustration is drawn in HTML and CSS. Bundled fonts are in `assets/fonts/`.
 
 ## Enable sign-in and the admin dashboard
 
@@ -23,7 +23,7 @@ With Node.js 20.19+ or 22.12+ and npm installed:
 1. Run `npm install` in this folder.
 2. Sign in to the AWS CLI with an account authorized to create Cognito, API Gateway, Lambda, DynamoDB, and IAM resources.
 3. Run `npx ampx sandbox` to create a development backend and generate `amplify_outputs.json`.
-4. Run `npm run dev` and use the local URL Vite prints. Use `/login.html` to verify an email address and sign in.
+4. Run `npm run dev` and open the URL Vite prints. Create an account, enter the emailed code, and the lab opens after sign-in. Returning visitors can sign in with their verified account.
 5. Add the verified account that should see metrics to the Cognito `ADMINS` group. Sign out and back in afterward so its token includes the group.
 
 The group assignment can be made with the AWS CLI after replacing the placeholders with the values from the generated Amplify outputs:
@@ -33,6 +33,8 @@ aws cognito-idp admin-add-user-to-group --user-pool-id your-user-pool-id --usern
 ```
 
 The metric counts unique email-verified accounts that sign in and visit at least once. It does not count anonymous page loads and does not prove a person's real-world identity. The metrics table stores a one-way hash of the Cognito account ID, not an email address.
+
+The application checks the verified session before displaying the lab. The frontend files are static hosting assets. The visitor and admin API routes enforce authentication separately on the server.
 
 ## AWS Amplify Hosting
 

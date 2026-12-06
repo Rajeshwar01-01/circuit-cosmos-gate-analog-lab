@@ -2,6 +2,21 @@
 @font-face{font-family:'Inter S';src:url(assets/fonts/inter-s-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Chakra S';src:url(assets/fonts/chakra-s-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
+.lab-access-check {
+  width: min(32rem, 100% - 3rem);
+  margin: 15vh auto 0;
+}
+.lab-access-check h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.lab-access-check a { color: var(--cyan); text-decoration: underline; }
+.lab-sign-out-status {
+  position: absolute;
+  top: 100%;
+  right: 25px;
+  padding: 8px 13px;
+  background: #0b1929;
+  color: #fff;
+}
+
 .topbar{position:absolute;z-index:10;top:0;left:0;width:100%;max-width:none;height:82px;margin:0;padding:0 36px;border:0;background:linear-gradient(180deg,rgba(4,7,13,.56),transparent);gap:22px}
 .topbar .brand{color:#fff;font-family:'Chakra S','Inter S',sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase}
 .topbar .brand strong{font-weight:700}

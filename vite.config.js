@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
@@ -9,22 +9,23 @@ export default defineConfig({
   publicDir: false,
   build: {
     rollupOptions: {
+      external: ["https://cdn.jsdelivr.net/npm/motion@latest/+esm"],
       input: {
+        index: resolve(root, "index.html"),
+        lab: resolve(root, "lab.html"),
         login: resolve(root, "login.html"),
         admin: resolve(root, "admin.html"),
       },
     },
   },
   plugins: [{
-    name: "copy-circuit-cosmos-static-app",
+    name: "copy-font-licenses",
     closeBundle() {
-      const dist = resolve(root, "dist");
-      mkdirSync(dist, { recursive: true });
-      for (const file of ["index.html", "app.js", "hero.js", "styles.css", "cosmos-hero.css", "motion.js"]) {
-        copyFileSync(resolve(root, file), resolve(dist, file));
+      const licenses = resolve(root, "dist/assets/fonts");
+      mkdirSync(licenses, { recursive: true });
+      for (const file of ["Chakra-Petch-OFL.txt", "Inter-OFL.txt"]) {
+        copyFileSync(resolve(root, "assets/fonts", file), resolve(licenses, file));
       }
-      mkdirSync(resolve(dist, "assets"), { recursive: true });
-      cpSync(resolve(root, "assets/fonts"), resolve(dist, "assets/fonts"), { recursive: true });
     },
   }],
 });

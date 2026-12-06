@@ -1,142 +1,180 @@
-import { confirmSignIn, confirmSignUp, resendSignUpCode, signIn, signUp, fetchAuthSession } from "aws-amplify/auth";
-import { authReady, visitorApi } from "./auth-client.js";
+import { confirmSignIn, confirmSignUp, resendSignUpCode, signIn, signOut, signUp } from "aws-amplify/auth";
+import { authReady, getVerifiedSession } from "./auth-client.js";
 
 const form = document.querySelector("#auth-form");
 const fields = document.querySelector("#auth-fields");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
 const code = document.querySelector("#code");
+const codeLabel = document.querySelector("#code-label");
 const passwordWrap = document.querySelector("#password-wrap");
+const passwordNote = document.querySelector("#password-note");
 const codeWrap = document.querySelector("#code-wrap");
 const submit = document.querySelector("#submit-auth");
 const toggle = document.querySelector("#mode-toggle");
 const status = document.querySelector("#auth-status");
-const resendButton = document.querySelector("#resend-code");
-let mode = "signIn";
+const resend = document.querySelector("#resend-code");
+let mode = "signUp";
+
+const next = new URLSearchParams(location.search);
+const section = next.get("section") || "";
+const labSections = new Set(["#top", "#idea", "#lab", "#practice"]);
 
 function setStatus(message, state = "") {
   status.textContent = message;
   status.dataset.state = state;
 }
 
+function openSite(account) {
+  const target = next.get("next") === "admin" && account.isAdmin
+    ? "admin.html"
+    : `lab.html${labSections.has(section) ? section : ""}`;
+  location.replace(target);
+}
+
 function showCodeStep(nextMode, message) {
   mode = nextMode;
+  email.readOnly = true;
   passwordWrap.hidden = true;
-  codeWrap.hidden = false;
   password.required = false;
+  codeWrap.hidden = false;
   code.required = true;
-  resendButton.hidden = nextMode === "confirmMfa";
-  submit.textContent = nextMode === "verifySignUp" ? "Verify email" : "Confirm sign-in";
+  code.value = "";
+  resend.hidden = nextMode !== "verifySignUp";
   toggle.hidden = true;
+  codeLabel.textContent = nextMode === "verifySignUp" ? "Email verification code" : "Sign-in code";
+  submit.textContent = nextMode === "verifySignUp" ? "Verify and open the lab" : "Confirm sign-in";
   setStatus(message);
-  code.focus();
 }
 
-function showPasswordStep(nextMode = "signIn") {
+function showPasswordStep(nextMode) {
   mode = nextMode;
+  email.readOnly = false;
   passwordWrap.hidden = false;
-  codeWrap.hidden = true;
   password.required = true;
+  password.value = "";
+  password.minLength = mode === "signUp" ? 12 : 0;
+  password.autocomplete = mode === "signUp" ? "new-password" : "current-password";
+  passwordNote.hidden = mode !== "signUp";
+  codeWrap.hidden = true;
   code.required = false;
-  resendButton.hidden = false;
-  password.autocomplete = nextMode === "signUp" ? "new-password" : "current-password";
-  submit.textContent = nextMode === "signUp" ? "Create account" : "Sign in";
+  code.value = "";
   toggle.hidden = false;
-  toggle.textContent = nextMode === "signUp" ? "I already have an account" : "Create an account";
+  toggle.textContent = mode === "signUp" ? "Sign in to an existing account" : "Create an account";
+  submit.textContent = mode === "signUp" ? "Send verification code" : "Sign in";
 }
 
-async function finishSignIn() {
-  const session = await fetchAuthSession();
-  const token = session.tokens?.idToken?.toString();
-  if (!token) throw new Error("Sign-in finished, but no session token was returned.");
-  const groups = session.tokens?.idToken?.payload?.["cognito:groups"] || [];
+function setBusy(busy) {
+  fields.disabled = busy;
+  toggle.disabled = busy;
+  form.setAttribute("aria-busy", String(busy));
+}
 
-  if (!visitorApi) {
-    setStatus("You are signed in, but AWS setup is incomplete. The visit counter is not connected.", "error");
-    return;
+async function handleSignIn(result, username) {
+  if (result.isSignedIn) {
+    password.value = "";
+    const account = await getVerifiedSession();
+    if (account) {
+      openSite(account);
+      return;
+    }
+    await signOut();
+    showPasswordStep("signIn");
+    setStatus("The account’s email is not verified. Complete email verification before accessing the lab.", "error");
+  } else if (result.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_EMAIL_CODE") {
+    password.value = "";
+    showCodeStep("confirmMfa", "Enter the sign-in code sent to your email.");
+  } else if (result.nextStep.signInStep === "CONFIRM_SIGN_UP") {
+    showCodeStep("verifySignUp", `Enter the verification code sent to ${username}. You can request another code below.`);
+  } else {
+    showPasswordStep("signIn");
+    setStatus("This account needs an additional sign-in step. Check your account settings with the administrator.", "error");
   }
-
-  try {
-    const tracked = await fetch(`${visitorApi.replace(/\/$/, "")}/track`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    if (!tracked.ok) throw new Error(`Visit tracking returned ${tracked.status}.`);
-  } catch {
-    setStatus("Signed in, but the visit counter could not update. Check the AWS backend configuration and retry.", "error");
-    return;
-  }
-
-  window.location.replace(groups.includes("ADMINS") ? "admin.html" : "index.html");
 }
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!authReady) {
-    setStatus("AWS sign-in is not configured yet. Deploy the Amplify backend first.", "error");
-    return;
-  }
+  if (!authReady || fields.disabled) return;
+
   const username = email.value.trim().toLowerCase();
-  submit.disabled = true;
-  setStatus("Working…");
+  const enteredPassword = password.value;
+  const confirmationCode = code.value.trim();
+  setBusy(true);
+  setStatus(mode === "verifySignUp" ? "Verifying your email…" : "Working…");
   try {
-    if (mode === "signUp") {
-      const result = await signUp({ username, password: password.value, options: { userAttributes: { email: username } } });
-      if (result.nextStep.signUpStep === "CONFIRM_SIGN_UP") {
-        showCodeStep("verifySignUp", `We sent a code to ${username}. Enter it to verify your email.`);
-      } else {
+    switch (mode) {
+      case "signUp": {
+        const result = await signUp({ username, password: enteredPassword, options: { userAttributes: { email: username } } });
+        if (result.nextStep.signUpStep === "CONFIRM_SIGN_UP") {
+          showCodeStep("verifySignUp", `We sent a code to ${username}.`);
+        } else {
+          await handleSignIn(await signIn({ username, password: enteredPassword }), username);
+        }
+        break;
+      }
+      case "verifySignUp":
+        await confirmSignUp({ username, confirmationCode });
         showPasswordStep("signIn");
-        setStatus("Account created. Sign in to continue.", "success");
-      }
-    } else if (mode === "verifySignUp") {
-      await confirmSignUp({ username, confirmationCode: code.value.trim() });
-      showPasswordStep("signIn");
-      setStatus("Email verified. Sign in to continue.", "success");
-    } else if (mode === "confirmMfa") {
-      const result = await confirmSignIn({ challengeResponse: code.value.trim() });
-      if (result.isSignedIn) await finishSignIn();
-      else setStatus("Another sign-in step is required. Follow the latest email instructions.", "error");
-    } else {
-      const result = await signIn({ username, password: password.value });
-      if (result.isSignedIn) {
-        await finishSignIn();
-      } else if (result.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_EMAIL_CODE") {
-        showCodeStep("confirmMfa", "Enter the sign-in code sent to your email.");
-      } else if (result.nextStep.signInStep === "CONFIRM_SIGN_UP") {
-        showCodeStep("verifySignUp", `Verify ${username} with the code sent to your inbox.`);
-      } else {
-        setStatus("Complete the next sign-in step using the email instructions.", "error");
-      }
+        setStatus("Email verified. Opening the lab…", "success");
+        await handleSignIn(await signIn({ username, password: enteredPassword }), username);
+        break;
+      case "confirmMfa":
+        await handleSignIn(await confirmSignIn({ challengeResponse: confirmationCode }), username);
+        break;
+      case "signIn":
+        await handleSignIn(await signIn({ username, password: enteredPassword }), username);
+        break;
     }
   } catch (error) {
-    setStatus(error instanceof Error ? error.message : "Sign-in could not be completed.", "error");
+    setStatus(error instanceof Error ? error.message : "We couldn’t complete email verification or sign-in.", "error");
   } finally {
-    submit.disabled = false;
+    setBusy(false);
+    if (code.required) code.focus();
   }
 });
 
 toggle.addEventListener("click", () => {
   showPasswordStep(mode === "signUp" ? "signIn" : "signUp");
-  setStatus(mode === "signUp" ? "Create your email-verified account." : "Sign in with your verified account.");
+  setStatus("");
 });
 
-resendButton.addEventListener("click", async () => {
+document.querySelector("#restart-auth").addEventListener("click", () => {
+  showPasswordStep("signIn");
+  setStatus("");
+  email.focus();
+});
+
+resend.addEventListener("click", async () => {
+  if (fields.disabled || mode !== "verifySignUp") return;
+  setBusy(true);
   try {
     await resendSignUpCode({ username: email.value.trim().toLowerCase() });
-    setStatus("A new verification code was sent.", "success");
+    setStatus("We sent a new verification code.", "success");
   } catch (error) {
-    setStatus(error instanceof Error ? error.message : "Could not resend the code.", "error");
+    setStatus(error instanceof Error ? error.message : "We couldn’t resend the code.", "error");
+  } finally {
+    setBusy(false);
+    code.focus();
   }
 });
 
-showPasswordStep();
-if (authReady) {
-  fields.disabled = false;
-  toggle.disabled = false;
-  setStatus("Sign in with your verified email account.");
+async function initialize() {
+  if (!authReady) {
+    setStatus("Email verification will be available once the AWS backend is connected.", "error");
+    return;
+  }
+  try {
+    const account = await getVerifiedSession();
+    if (account) {
+      openSite(account);
+      return;
+    }
+  } catch {
+    // A failed session check still lets the visitor sign in again.
+  }
+  showPasswordStep("signUp");
+  setStatus("");
+  setBusy(false);
 }
-else {
-  submit.disabled = true;
-  toggle.disabled = true;
-  setStatus("AWS sign-in is not configured yet. Deploy the Amplify backend first.", "error");
-}
+
+void initialize();

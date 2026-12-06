@@ -1,13 +1,24 @@
-import { fetchAuthSession, getCurrentUser, signOut } from "aws-amplify/auth";
-import { authReady, visitorApi } from "./auth-client.js";
+import { signOut } from "aws-amplify/auth";
+import { authReady, getVerifiedSession, requestVisitApi, visitorApi } from "./auth-client.js";
 
 const count = document.querySelector("#unique-users");
 const updated = document.querySelector("#updated-at");
 const status = document.querySelector("#admin-status");
+const signOutButton = document.querySelector("#sign-out");
 
-document.querySelector("#sign-out").addEventListener("click", async () => {
-  await signOut();
-  window.location.replace("login.html");
+signOutButton.addEventListener("click", async () => {
+  signOutButton.disabled = true;
+  try {
+    await signOut();
+    location.replace("index.html");
+  } catch {
+    status.textContent = "Couldn’t sign out. Try again.";
+    signOutButton.disabled = false;
+  }
+});
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
 });
 
 async function loadDashboard() {
@@ -16,21 +27,17 @@ async function loadDashboard() {
     return;
   }
   try {
-    await getCurrentUser();
-  } catch {
-    window.location.replace("login.html?next=admin.html");
-    return;
-  }
-  try {
-    const session = await fetchAuthSession();
-    const token = session.tokens?.idToken?.toString();
-    const groups = session.tokens?.idToken?.payload?.["cognito:groups"] || [];
-    if (!token) throw new Error("Sign in to open this dashboard.");
-    if (!groups.includes("ADMINS")) {
+    const account = await getVerifiedSession();
+    if (!account) {
+      location.replace("index.html?next=admin");
+      return;
+    }
+    signOutButton.disabled = false;
+    if (!account.isAdmin) {
       status.textContent = "This account is signed in but is not in the ADMINS group.";
       return;
     }
-    const result = await fetch(`${visitorApi.replace(/\/$/, "")}/admin/metrics`, { headers: { Authorization: `Bearer ${token}` } });
+    const result = await requestVisitApi("/admin/metrics", account.token);
     if (result.status === 403) throw new Error("Admin access is required. Sign out, then sign in with an ADMINS account.");
     if (!result.ok) throw new Error(`Metrics request returned ${result.status}.`);
     const data = await result.json();
