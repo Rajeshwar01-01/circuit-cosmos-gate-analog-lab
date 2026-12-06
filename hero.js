@@ -47,6 +47,7 @@ chapterButtons.forEach((button) => button.addEventListener("click", () => select
 
 function updateMotionSetting() {
   motionToggle.hidden = motionPreference.matches;
+  if (motionPreference.matches || paused) resetParallax();
   if (motionPreference.matches) {
     delete hero.dataset.earthMotion;
     return;
@@ -54,6 +55,31 @@ function updateMotionSetting() {
   hero.dataset.earthMotion = paused ? "paused" : "playing";
   motionToggle.textContent = paused ? "Resume motion" : "Pause motion";
 }
+
+// Apply the reference's pointer parallax only when the visitor enables motion.
+const earthView = hero.querySelector(".earth-view");
+let parallaxFrame = 0;
+
+function resetParallax() {
+  cancelAnimationFrame(parallaxFrame);
+  parallaxFrame = 0;
+  earthView.style.removeProperty("--parallax-x");
+  earthView.style.removeProperty("--parallax-y");
+}
+
+hero.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse" || motionPreference.matches || paused) return;
+  cancelAnimationFrame(parallaxFrame);
+  parallaxFrame = requestAnimationFrame(() => {
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    earthView.style.setProperty("--parallax-x", `${(-x * 22).toFixed(1)}px`);
+    earthView.style.setProperty("--parallax-y", `${(-y * 14).toFixed(1)}px`);
+    parallaxFrame = 0;
+  });
+}, { passive: true });
+hero.addEventListener("pointerleave", resetParallax);
 
 motionToggle.addEventListener("click", () => {
   paused = !paused;
