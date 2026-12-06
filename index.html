@@ -16,9 +16,9 @@
       }
     </script>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="cosmos-hero.css">
+    <link rel="stylesheet" href="cosmos-hero.css?v=earth-stage">
     <script src="app.js" defer></script>
-    <script src="hero.js" defer></script>
+    <script src="hero.js?v=earth-stage" defer></script>
     <script type="module" src="motion.js"></script>
   </head>
   <body>
@@ -46,6 +46,26 @@
     <main id="main">
       <section class="cosmos-hero" id="top" data-chapter="overview" aria-labelledby="cosmos-headline">
         <div class="cosmos-media" aria-hidden="true"></div>
+        <figure class="cosmos-orbit-art" data-motion="hero-art">
+          <div class="earth-view" role="img" aria-label="The Sun warms Earth beside an exponential response curve">
+            <div class="earth-orbit earth-orbit-near" aria-hidden="true"></div>
+            <div class="earth-orbit earth-orbit-far" aria-hidden="true"></div>
+            <span class="star-rays earth-sun-rays" aria-hidden="true"></span>
+            <span class="star-core earth-sun" aria-hidden="true"></span>
+            <div class="earth-globe" aria-hidden="true">
+              <div class="planet-body earth-world">
+                <i class="land land-a"></i><i class="land land-b"></i>
+                <span class="earth-clouds"></span><span class="earth-shade"></span>
+              </div>
+            </div>
+            <svg class="art-curve earth-response" viewBox="0 0 440 190" aria-hidden="true">
+              <path class="curve-grid" d="M15 20H425M15 65H425M15 110H425M15 155H425" />
+              <path class="curve-line" d="M18 154 C60 151 76 110 112 82 S178 42 224 31 S318 23 422 21" />
+              <circle class="curve-end" cx="422" cy="21" r="5" />
+            </svg>
+          </div>
+          <figcaption id="earth-caption">Capacitor voltage and planetary temperature share a response shape.</figcaption>
+        </figure>
         <div class="cosmos-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <nav class="cosmos-index" aria-label="Explore the learning story">
           <button class="is-active" type="button" data-hero-chapter="overview" aria-pressed="true"><span>01</span> OVERVIEW</button>
@@ -66,26 +86,6 @@
             </div>
             <div class="hero-meta"><span id="hero-meta-label">01 / RC transients</span><span class="meta-line"></span><span>Built for curious learners</span></div>
           </div>
-          <figure class="cosmos-orbit-art" data-motion="hero-art">
-            <div class="earth-view" role="img" aria-label="The Sun warms Earth beside an exponential response curve">
-              <div class="earth-orbit earth-orbit-near" aria-hidden="true"></div>
-              <div class="earth-orbit earth-orbit-far" aria-hidden="true"></div>
-              <span class="star-rays earth-sun-rays" aria-hidden="true"></span>
-              <span class="star-core earth-sun" aria-hidden="true"></span>
-              <div class="earth-globe" aria-hidden="true">
-                <div class="planet-body earth-world">
-                  <i class="land land-a"></i><i class="land land-b"></i>
-                  <span class="earth-clouds"></span><span class="earth-shade"></span>
-                </div>
-              </div>
-              <svg class="art-curve earth-response" viewBox="0 0 440 190" aria-hidden="true">
-                <path class="curve-grid" d="M15 20H425M15 65H425M15 110H425M15 155H425" />
-                <path class="curve-line" d="M18 154 C60 151 76 110 112 82 S178 42 224 31 S318 23 422 21" />
-                <circle class="curve-end" cx="422" cy="21" r="5" />
-              </svg>
-            </div>
-            <figcaption id="earth-caption">Capacitor voltage and planetary temperature share a response shape.</figcaption>
-          </figure>
         </div>
         <div class="cosmos-dock"><button type="button" id="earth-motion-toggle" class="cosmos-motion-toggle" hidden>Pause motion</button><a href="#idea">SCROLL TO UNCOVER <span aria-hidden="true">⌄</span></a><a href="admin.html">ADMIN DASHBOARD <span aria-hidden="true">↗</span></a></div>
       </section>

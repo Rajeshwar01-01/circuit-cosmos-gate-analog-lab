@@ -30,8 +30,8 @@
 .cosmos-frame{position:absolute;inset:30px 30px 31px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
 .cosmos-frame i{position:absolute;width:22px;height:22px;background:linear-gradient(135deg,transparent calc(50% - .65px),rgba(255,255,255,.18) calc(50% - .65px),rgba(255,255,255,.18) calc(50% + .65px),transparent calc(50% + .65px))}
 .cosmos-frame i:nth-child(1){left:-1px;top:-1px}.cosmos-frame i:nth-child(2){right:-1px;top:-1px;transform:scaleX(-1)}.cosmos-frame i:nth-child(3){left:-1px;bottom:-1px;transform:scaleY(-1)}.cosmos-frame i:nth-child(4){right:-1px;bottom:-1px;transform:scale(-1)}
-.cosmos-content{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);align-items:center;gap:clamp(26px,5vw,82px);width:min(1260px,100%);margin:0 auto;padding:12px 0 0 150px}
-.cosmos-copy{max-width:620px;text-shadow:0 2px 24px rgba(0,0,0,.24);transition:opacity .3s ease,transform .3s ease}
+.cosmos-content{position:relative;z-index:2;width:min(1260px,100%);margin:0 auto;padding:12px 0 0 150px}
+.cosmos-copy{width:min(51%,620px);text-shadow:0 2px 24px rgba(0,0,0,.44);transition:opacity .3s ease,transform .3s ease}
 .cosmos-copy.is-swapping{opacity:0;transform:translateY(9px)}
 .cosmos-kicker{display:flex;align-items:center;gap:9px;margin:0 0 22px;color:rgba(244,246,250,.78);font:700 10px 'Chakra S','Inter S',sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .cosmos-kicker .pulse-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#8ee6d9;box-shadow:0 0 14px rgba(142,230,217,.85)}
@@ -51,9 +51,11 @@
   --orbit-angle: -18deg;
   --curve-opacity: .8;
   --earth-motion-state: running;
-  position: relative;
-  min-height: clamp(350px, 40vw, 510px);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   margin: 0;
+  pointer-events: none;
 }
 .cosmos-hero[data-chapter="circuit"] .cosmos-orbit-art {
   --scene-accent: #80e8fd;
@@ -87,10 +89,9 @@
 }
 .earth-view {
   position: absolute;
-  inset: 0 0 30px;
-  display: grid;
-  align-items: center;
+  inset: 7% 4% 13% 43%;
   isolation: isolate;
+  background: radial-gradient(ellipse at 56% 48%, #7ed8ed22, #274c7025 35%, transparent 65%);
 }
 .earth-orbit {
   position: absolute;
@@ -128,9 +129,9 @@
 .earth-globe {
   position: absolute;
   z-index: 1;
-  top: 46%;
+  top: 48%;
   left: 62%;
-  width: min(54%, 290px);
+  width: min(65%, 54svh, 530px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(var(--globe-scale));
   transition: transform .7s ease;
@@ -236,7 +237,7 @@
 }
 .cosmos-orbit-art figcaption {
   position: absolute;
-  inset: auto 10% 0;
+  inset: auto 7% max(83px, 12%) 52%;
   color: #b8c9db;
   text-align: center;
   font: 11px/1.45 'Inter S', system-ui, sans-serif;
@@ -260,9 +261,60 @@
 }
 .cosmos-motion-toggle:hover { color: #fff; }
 
-@media(max-width:960px){.topbar{padding:0 25px;gap:13px}.topbar .top-nav{gap:13px}.topbar .theme-control{margin-left:auto}.topbar .theme-control span{display:none}.cosmos-content{padding-left:136px;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);gap:24px}.cosmos-hero .cosmos-orbit-art{min-height:300px}.cosmos-index{left:32px}.cosmos-index button{font-size:8px}}
-@media(max-width:720px){.topbar{height:70px;padding:0 20px}.topbar .top-nav{display:none}.topbar .top-action{padding:9px 10px;font-size:8px}.topbar .theme-control select{max-width:135px}.lab-action{display:none!important}.cosmos-hero{min-height:840px;min-height:100svh;padding:110px 24px 132px}.cosmos-frame{inset:15px}.cosmos-content{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:20px 0 0 34px}.cosmos-copy{max-width:620px}.cosmos-title{font-size:clamp(39px,10vw,62px)}.cosmos-lede{max-width:480px;font-size:13px}.cosmos-hero .cosmos-orbit-art{align-self:center;width:min(100%,390px);min-height:220px;margin-top:2px}.cosmos-index{top:auto;right:24px;bottom:80px;left:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px;transform:none}.cosmos-index button{font-size:8px;gap:5px}.cosmos-index button.is-active:before{display:none}.cosmos-dock{right:25px;bottom:20px;left:25px;grid-template-columns:1fr auto;gap:10px;font-size:8px}.cosmos-dock a:nth-child(2){display:none}.cosmos-dock a:last-child{justify-self:end}}
-@media(max-width:440px){.topbar{padding:0 16px;gap:8px}.topbar .brand{font-size:12px}.topbar .brand-mark{display:none}.topbar .theme-control select{max-width:124px;font-size:9px}.topbar .account-action{padding:8px}.cosmos-hero{padding-right:17px;padding-left:17px}.cosmos-content{padding-left:17px}.cosmos-kicker{font-size:8px}.cosmos-title{font-size:clamp(35px,10vw,48px)}.cosmos-hero .hero-actions{gap:12px}.cosmos-hero .button-primary{padding:10px}.cosmos-hero .text-link{font-size:8px}.cosmos-index{right:17px;left:17px}.cosmos-dock{right:18px;left:18px}}
+@media (max-width: 960px) {
+  .topbar { padding: 0 25px; gap: 13px; }
+  .topbar .top-nav { gap: 13px; }
+  .topbar .theme-control { margin-left: auto; }
+  .topbar .theme-control span { display: none; }
+  .cosmos-content { padding-left: 136px; }
+  .cosmos-copy { width: 58%; }
+  .earth-view { inset-inline-start: 48%; }
+  .cosmos-index { left: 32px; }
+  .cosmos-index button { font-size: 8px; }
+}
+@media (max-width: 720px) {
+  .topbar { height: 70px; padding: 0 20px; }
+  .topbar .top-nav { display: none; }
+  .topbar .top-action { padding: 9px 10px; font-size: 8px; }
+  .topbar .theme-control select { max-width: 135px; }
+  .lab-action { display: none !important; }
+  .cosmos-hero { min-height: 100svh; padding: 83px 25px 140px; align-content: start; gap: 20px; }
+  .cosmos-frame { inset: 15px; }
+  .cosmos-content { padding: 0; }
+  .cosmos-copy { width: 100%; }
+  .cosmos-title { font-size: clamp(39px, 10vw, 62px); }
+  .cosmos-lede { max-width: 480px; font-size: 13px; }
+  .cosmos-orbit-art {
+    position: relative;
+    inset: auto;
+    width: min(100%, 540px);
+    height: clamp(230px, 66vw, 350px);
+  }
+  .earth-view { inset: 0 0 31px; }
+  .earth-globe { width: min(59%, 245px); }
+  .cosmos-orbit-art figcaption { inset: auto 5% 0; }
+  .cosmos-index { inset: auto 24px 80px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 9px; transform: none; }
+  .cosmos-index button { font-size: 8px; gap: 5px; }
+  .cosmos-index button.is-active:before { display: none; }
+  .cosmos-dock { inset: auto 25px 20px; grid-template-columns: 1fr auto; gap: 10px; font-size: 8px; }
+  .cosmos-dock a:nth-child(2) { display: none; }
+  .cosmos-dock a:last-child { justify-self: end; }
+}
+@media (max-width: 440px) {
+  .topbar { padding: 0 16px; gap: 8px; }
+  .topbar .brand { font-size: 12px; }
+  .topbar .brand-mark { display: none; }
+  .topbar .theme-control select { max-width: 124px; font-size: 9px; }
+  .topbar .account-action { padding: 8px; }
+  .cosmos-hero { padding-inline: 22px; }
+  .cosmos-kicker { font-size: 8px; }
+  .cosmos-title { font-size: clamp(35px, 10vw, 48px); }
+  .cosmos-hero .hero-actions { gap: 12px; }
+  .cosmos-hero .button-primary { padding: 10px; }
+  .cosmos-hero .text-link { font-size: 8px; }
+  .cosmos-index { inset-inline: 22px; }
+  .cosmos-dock { inset-inline: 22px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .cosmos-orbit-art *,
   .cosmos-copy,
