@@ -18,7 +18,7 @@ const visitorTable = new Table(Stack.of(visitorFunction), "VerifiedVisitors", {
   removalPolicy: RemovalPolicy.RETAIN,
 });
 
-visitorFunction.addEnvironment("VISITORS_TABLE", visitorTable.tableName);
+backend.visitors.addEnvironment("VISITORS_TABLE", visitorTable.tableName);
 visitorTable.grantReadWriteData(visitorFunction);
 
 const api = new HttpApi(apiStack, "VisitorAnalyticsApi", {
