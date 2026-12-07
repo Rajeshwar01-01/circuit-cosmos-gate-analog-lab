@@ -3,13 +3,11 @@ backend:
   phases:
     build:
       commands:
-        - npm install --prefer-offline
+        - nvm use 22
+        - npm ci --no-audit --no-fund --cache .npm
         - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
 frontend:
   phases:
-    preBuild:
-      commands:
-        - npm install --prefer-offline
     build:
       commands:
         - npm run build
@@ -19,4 +17,4 @@ frontend:
       - '**/*'
   cache:
     paths:
-      - node_modules/**/*
+      - .npm/**/*

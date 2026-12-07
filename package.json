@@ -20,6 +20,8 @@
     "@types/aws-lambda": "^8.10.0",
     "aws-cdk-lib": "^2.278.0",
     "constructs": "^10.5.0",
+    "esbuild": "0.28.2",
+    "typescript": "~5.8.3",
     "vite": "^8.4.1"
   }
 }
