@@ -13,11 +13,11 @@ Circuit Cosmos teaches the RC charging response by comparing its exponential cur
 
 ## Open the learning site
 
-The [public GitHub Pages preview](https://rajeshwar01-01.github.io/circuit-cosmos-gate-analog-lab/) is a separate static preview of the lab. On the AWS deployment, the home page is the verification screen and `lab.html` opens with a verified session. The Earth illustration is drawn in HTML and CSS. Bundled fonts are in `assets/fonts/`.
+Open the [live Circuit Cosmos app on AWS Amplify](https://main.d3cclq33adtvxf.amplifyapp.com/) to verify your email and enter the lab. The [GitHub Pages preview](https://rajeshwar01-01.github.io/circuit-cosmos-gate-analog-lab/) provides direct access to the learning tools. The Earth illustration is drawn in HTML and CSS. Bundled fonts are in `assets/fonts/`.
 
 ## Enable sign-in and the admin dashboard
 
-The account pages use AWS Cognito through Amplify Gen 2. The included `amplify_outputs.json` is intentionally an empty placeholder; no AWS resources have been created or deployed. Email sign-in stays disabled until a backend writes real configuration there.
+The hosted account pages use Amazon Cognito through Amplify Gen 2. The production build generates `amplify_outputs.json` for the deployed backend. For local development, the repository includes a placeholder until you generate sandbox configuration.
 
 With Node.js 20.19+ or 22.12+ and npm installed:
 
@@ -39,8 +39,8 @@ The application checks the verified session before displaying the lab. The front
 
 ## AWS Amplify Hosting
 
-`amplify.yml` contains a full-stack Gen 2 build configuration. Connecting the repository and running an Amplify deployment will create AWS resources and incur usage under the account's applicable pricing. This project has not been deployed.
+The production app deploys from `main` to AWS Amplify Hosting in Sydney (`ap-southeast-2`). `amplify.yml` contains the full-stack Gen 2 build configuration. AWS charges depend on usage and the account's applicable pricing and credits.
 
 ## Hackathon materials
 
-The existing `submission/` folder contains the design brief, demo outline, and article draft. The draft still needs your review and actual deployment details before submission.
+The `submission/` folder contains the design brief, demo outline, and article draft.
